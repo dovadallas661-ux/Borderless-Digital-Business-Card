@@ -1,0 +1,127 @@
+/*
+  Digital Business Card – minimal, responsive, accessible
+  Tweak the --brand color to personalize.
+*/
+:root {
+  --bg: #0b0d12;
+  --surface: #0f1420;
+  --text: #eef2f7;
+  --muted: #a7b0c0;
+  --brand: #00a8e8;
+  --ring: #7dd3fc;
+}
+
+/* Light theme (auto if the user prefers light) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --text: #111827;
+    --muted: #5b6577;
+    --brand: #0ea5e9;
+    --ring: #38bdf8;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell,
+    Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 10% -10%, rgba(0,168,232,0.15), transparent),
+              radial-gradient(1000px 600px at 110% 10%, rgba(14,165,233,0.15), transparent),
+              var(--bg);
+}
+
+.page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02)) var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+}
+
+.avatar {
+  display: block;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 4px auto 16px;
+  border: 3px solid color-mix(in srgb, var(--brand), white 20%);
+}
+
+.name {
+  font-size: 1.6rem;
+  text-align: center;
+  margin: 0 0 6px;
+}
+
+.role {
+  text-align: center;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.bio {
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  padding: 0;
+  margin: 0 0 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  background: color-mix(in srgb, var(--brand), transparent 70%);
+  border: 1px solid color-mix(in srgb, var(--brand), black 60%);
+  outline: none;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--brand), transparent 55%);
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+/* Small screens are the default; the card already scales nicely. */
